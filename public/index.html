@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Showroom AI Concierge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="/brand.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a0d;
+      --surface: #111318;
+      --surface-elevated: #171a21;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --accent: #c8a45d;
+      --accent-rgb: 200, 164, 93;
+      --success: #34d399;
+      --danger: #f87171;
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(var(--accent-rgb), 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 10, 13, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.45);
+      color: var(--accent);
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-phone {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid rgba(var(--accent-rgb), 0.35);
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.18s ease;
+    }
+
+    .nav-phone:hover {
+      background: rgba(var(--accent-rgb), 0.1);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.1);
+      border: 1px solid rgba(var(--accent-rgb), 0.3);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      margin: 0 auto 18px;
+      max-width: 780px;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4.1rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      margin: 0 auto 32px;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #0b0c0f;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: rgba(var(--accent-rgb), 0.55);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-danger {
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(248, 113, 113, 0.12);
+      border-color: rgba(248, 113, 113, 0.75);
+    }
+
+    /* Concierge Studio */
+    .section {
+      padding: 40px 0 64px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      font-weight: 600;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .orb-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 18px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      gap: 20px;
+    }
+
+    .state-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .state-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #6b7280;
+    }
+
+    .orb-panel[data-state="connecting"] .state-dot {
+      background: #fbbf24;
+    }
+
+    .orb-panel[data-state="listening"] .state-dot,
+    .orb-panel[data-state="speaking"] .state-dot {
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.8);
+    }
+
+    .orb-panel[data-state="listening"] .state-pill,
+    .orb-panel[data-state="speaking"] .state-pill {
+      color: var(--accent);
+      border-color: rgba(var(--accent-rgb), 0.35);
+    }
+
+    .orb-panel[data-state="error"] .state-dot {
+      background: var(--danger);
+    }
+
+    .orb-wrap {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      display: grid;
+      place-items: center;
+    }
+
+    .orb-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--accent-rgb), 0.25);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .orb-core {
+      width: 92px;
+      height: 92px;
+      border-radius: 999px;
+      background: radial-gradient(
+        circle at 35% 30%,
+        rgba(var(--accent-rgb), 0.95),
+        rgba(var(--accent-rgb), 0.28) 65%,
+        rgba(17, 19, 24, 0.9)
+      );
+      border: 1px solid rgba(var(--accent-rgb), 0.6);
+      box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.18);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    @keyframes orbPulse {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.6;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 0.18;
+      }
+    }
+
+    @keyframes orbSpeak {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .orb-panel[data-state="connecting"] .orb-ring,
+    .orb-panel[data-state="listening"] .orb-ring {
+      animation: orbPulse 2.4s ease-in-out infinite;
+    }
+
+    .orb-panel[data-state="speaking"] .orb-ring {
+      animation: orbPulse 1.15s ease-in-out infinite;
+      border-color: rgba(var(--accent-rgb), 0.65);
+    }
+
+    .orb-panel[data-state="speaking"] .orb-core {
+      animation: orbSpeak 0.9s ease-in-out infinite;
+      box-shadow: 0 0 42px rgba(var(--accent-rgb), 0.42);
+    }
+
+    .orb-status-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      min-height: 1.4em;
+    }
+
+    .call-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-muted {
+      background: rgba(var(--accent-rgb), 0.16);
+      border-color: rgba(var(--accent-rgb), 0.6);
+      color: var(--accent);
+    }
+
+    /* Transcript Panel */
+    .transcript-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 290px;
+      max-height: 360px;
+    }
+
+    .transcript-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .transcript-box {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .transcript-box .empty {
+      color: var(--muted);
+      margin: auto 0;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .entry {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .entry-role {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .entry-role.user {
+      color: #93c5fd;
+    }
+
+    .entry-role.model {
+      color: var(--accent);
+    }
+
+    .entry-role.system {
+      color: var(--muted);
+    }
+
+    /* Inventory Section */
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .input {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .input:focus {
+      border-color: rgba(var(--accent-rgb), 0.7);
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+    }
+
+    .select-input {
+      flex: 0 1 210px;
+    }
+
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .vehicle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .vehicle-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.45);
+      transform: translateY(-2px);
+    }
+
+    .vehicle-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vehicle-brand {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-available {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .badge-unavailable {
+      background: rgba(248, 113, 113, 0.12);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.28);
+    }
+
+    .vehicle-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .vehicle-meta {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    .vehicle-price {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .state-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .skeleton-card {
+      height: 188px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-elevated) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Call Us Band */
+    .contact-band {
+      margin: 20px 0 72px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .contact-band h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .contact-band p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .contact-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-item {
+      padding: 14px 16px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .contact-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .contact-value {
+      font-size: 0.92rem;
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    @media (min-width: 820px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .studio-grid {
+        grid-template-columns: 360px 1fr;
+        padding: 28px;
+      }
+
+      .contact-band {
+        grid-template-columns: 1fr 1.4fr;
+        align-items: center;
+        padding: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-lockup" href="#">
+        <span id="brandLogo" class="brand-mark">YS</span>
+        <span id="brandName" class="brand-name">Your Showroom</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#concierge">AI Concierge</a>
+        <a href="#inventory">Inventory</a>
+        <a href="#contact">Or Call Us</a>
+      </nav>
+
+      <a id="topPhoneLink" class="nav-phone" href="tel:+910000000000">+91 00000 00000</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">24/7 Voice Concierge</div>
+      <h1 id="heroHeadline">Private Automotive Assistance, On Demand</h1>
+      <p id="heroTagline">Curated multi-brand vehicles with instant AI concierge support.</p>
+      <div class="hero-actions">
+        <button id="heroTalkBtn" class="btn-primary" type="button">
+          Talk to our AI concierge
+        </button>
+        <a class="btn-secondary" href="#inventory">Browse Inventory</a>
+      </div>
+    </section>
+
+    <section id="concierge" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Voice Concierge</h2>
+          <p>Ask about vehicle pricing, variants, availability, or request a callback.</p>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <div id="orbPanel" class="orb-panel" data-state="idle">
+          <div class="state-pill">
+            <span class="state-dot"></span>
+            <span id="stateLabel">Idle</span>
+          </div>
+
+          <div class="orb-wrap" aria-hidden="true">
+            <div class="orb-ring"></div>
+            <div class="orb-core"></div>
+          </div>
+
+          <p id="statusText" class="orb-status-text">Ready to connect. Use headphones for best quality.</p>
+
+          <div class="call-controls">
+            <button id="startBtn" class="btn-primary" type="button">Start Call</button>
+            <button id="muteBtn" class="btn-secondary" type="button" disabled>Mute</button>
+            <button id="endBtn" class="btn-secondary btn-danger" type="button" disabled>End Call</button>
+          </div>
+        </div>
+
+        <div class="transcript-panel">
+          <div class="transcript-header">
+            <span>Live Transcript</span>
+            <span id="micBadge">Mic Ready</span>
+          </div>
+          <div id="transcript" class="transcript-box">
+            <div class="empty">Start a conversation to view real-time caller and concierge transcripts.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inventory" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Available Inventory</h2>
+          <p>Live showroom catalog synced directly from our database.</p>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <input
+          id="inventorySearch"
+          class="input search-input"
+          type="search"
+          placeholder="Search by brand, model, variant, or fuel..."
+          aria-label="Search inventory"
+        />
+        <select id="brandFilter" class="input select-input" aria-label="Filter by brand">
+          <option value="ALL">All Brands</option>
+        </select>
+      </div>
+
+      <div id="inventoryGrid" class="inventory-grid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-band">
+      <div>
+        <h2>Or call us directly</h2>
+        <p id="contactTagline">Prefer speaking with our showroom desk? Reach us during business hours.</p>
+      </div>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-label">Phone</div>
+          <a id="contactPhone" class="contact-value" href="tel:+910000000000">+91 00000 00000 (CHANGE ME)</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Address</div>
+          <div id="contactAddress" class="contact-value">123 Showroom Boulevard, Your City (CHANGE ME)</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Hours</div>
+          <div id="contactHours" class="contact-value">Mon - Sun, 9:30 AM - 8:00 PM (CHANGE ME)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Apply brand configuration
+    const brand = window.SHOWROOM_BRAND || {
+      name: 'Your Showroom',
+      tagline: 'Curated multi-brand vehicles with instant AI concierge support.',
+      logoText: 'YS',
+      accentColor: '#C8A45D',
+      phone: '+91 00000 00000 (CHANGE ME)',
+      address: '123 Showroom Boulevard, Your City (CHANGE ME)',
+      hours: 'Mon - Sun, 9:30 AM - 8:00 PM (CHANGE ME)',
+    };
+
+    function hexToRgb(hex) {
+      const clean = String(hex || '').replace('#', '');
+      if (clean.length !== 6) return '200, 164, 93';
+      const num = parseInt(clean, 16);
+      if (Number.isNaN(num)) return '200, 164, 93';
+      return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+    }
+
+    function applyBrandConfig() {
+      const root = document.documentElement;
+      root.style.setProperty('--accent', brand.accentColor);
+      root.style.setProperty('--accent-rgb', hexToRgb(brand.accentColor));
+
+      document.title = `${brand.name} — AI Concierge`;
+      document.getElementById('brandLogo').textContent = brand.logoText;
+      document.getElementById('brandName').textContent = brand.name;
+      document.getElementById('heroTagline').textContent = brand.tagline;
+
+      const telHref = `tel:${String(brand.phone || '').replace(/[^\d+]/g, '')}`;
+      const topPhone = document.getElementById('topPhoneLink');
+      topPhone.textContent = brand.phone;
+      topPhone.href = telHref;
+
+      const contactPhone = document.getElementById('contactPhone');
+      contactPhone.textContent = brand.phone;
+      contactPhone.href = telHref;
+
+      document.getElementById('contactAddress').textContent = brand.address;
+      document.getElementById('contactHours').textContent = brand.hours;
+
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111318"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="${brand.accentColor}" stroke-width="3"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="${brand.accentColor}" font-family="Georgia,serif" font-size="26" font-weight="700">${brand.logoText}</text></svg>`;
+      let link = document.querySelector("link[rel='icon']");
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        document.head.appendChild(link);
+      }
+      link.href = `data:image/svg+xml,${encodeURIComponent(svgIcon)}`;
+    }
+
+    applyBrandConfig();
+
+    // Existing Browser Voice Call Flow (WebSocket + 16kHz PCM mic -> 24kHz PCM speaker)
+    const INPUT_SAMPLE_RATE = 16000;
+    const OUTPUT_SAMPLE_RATE = 24000;
+
+    const heroTalkBtn = document.getElementById('heroTalkBtn');
+    const startBtn = document.getElementById('startBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const endBtn = document.getElementById('endBtn');
+    const orbPanel = document.getElementById('orbPanel');
+    const stateLabel = document.getElementById('stateLabel');
+    const statusText = document.getElementById('statusText');
+    const micBadge = document.getElementById('micBadge');
+    const transcriptEl = document.getElementById('transcript');
+
+    let ws = null;
+    let mediaStream = null;
+    let captureCtx = null;
+    let playbackCtx = null;
+    let sourceNode = null;
+    let workletNode = null;
+    let scriptProcessor = null;
+    let workletBlobUrl = null;
+    let nextPlayTime = 0;
+    let isMuted = false;
+    let callActive = false;
+    const activePlaybackSources = new Set();
+
+    const STATE_LABELS = {
+      idle: 'Idle',
+      connecting: 'Connecting',
+      listening: 'Listening',
+      speaking: 'Speaking',
+      ended: 'Ended',
+      error: 'Error',
+    };
+
+    function setCallState(state, message) {
+      orbPanel.dataset.state = state;
+      stateLabel.textContent = STATE_LABELS[state] || state;
+      statusText.textContent = message;
+    }
+
+    function updateMuteUi() {
+      muteBtn.textContent = isMuted ? 'Unmute' : 'Mute';
+      muteBtn.classList.toggle('btn-muted', isMuted);
+      muteBtn.setAttribute('aria-pressed', String(isMuted));
+      micBadge.textContent = !callActive ? 'Mic Ready' : isMuted ? 'Mic Muted' : 'Mic Live';
+    }
+
+    function appendLog(role, text) {
+      const empty = transcriptEl.querySelector('.empty');
+      if (empty) empty.remove();
+
+      const row = document.createElement('div');
+      row.className = 'entry';
+
+      const label = document.createElement('span');
+      label.className = `entry-role ${role}`;
+      label.textContent =
+        role === 'user' ? 'Caller' : role === 'model' ? 'Concierge' : 'System';
+
+      const body = document.createElement('span');
+      body.textContent = text;
+
+      row.append(label, body);
+      transcriptEl.appendChild(row);
+      transcriptEl.scrollTop = transcriptEl.scrollHeight;
+    }
+
+    function float32ToInt16Pcm(float32Samples, sourceSampleRate) {
+      let samples = float32Samples;
+
+      if (sourceSampleRate !== INPUT_SAMPLE_RATE) {
+        const ratio = sourceSampleRate / INPUT_SAMPLE_RATE;
+        const targetLength = Math.floor(float32Samples.length / ratio);
+        const resampled = new Float32Array(targetLength);
+        for (let i = 0; i < targetLength; i++) {
+          const srcIndex = i * ratio;
+          const idx0 = Math.floor(srcIndex);
+          const idx1 = Math.min(idx0 + 1, float32Samples.length - 1);
+          const frac = srcIndex - idx0;
+          resampled[i] = float32Samples[idx0] * (1 - frac) + float32Samples[idx1] * frac;
+        }
+        samples = resampled;
+      }
+
+      const pcm16 = new Int16Array(samples.length);
+      for (let i = 0; i < samples.length; i++) {
+        const clamped = Math.max(-1, Math.min(1, samples[i]));
+        pcm16[i] = clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff;
+      }
+      return pcm16.buffer;
+    }
+
+    function stopPlayback() {
+      for (const source of activePlaybackSources) {
+        try {
+          source.stop();
+        } catch {
+          // Ignore sources that already stopped.
+        }
+      }
+      activePlaybackSources.clear();
+      if (playbackCtx) {
+        nextPlayTime = playbackCtx.currentTime;
+      } else {
+        nextPlayTime = 0;
+      }
+      if (callActive && ws && ws.readyState === WebSocket.OPEN) {
+        setCallState('listening', 'Listening — Speak into your microphone');
+      }
+    }
+
+    function playPcm24kAudio(arrayBuffer) {
+      if (!playbackCtx || arrayBuffer.byteLength < 2) return;
+
+      const view = new DataView(arrayBuffer);
+      const sampleCount = Math.floor(arrayBuffer.byteLength / 2);
+      const float32 = new Float32Array(sampleCount);
+
+      for (let i = 0; i < sampleCount; i++) {
+        float32[i] = view.getInt16(i * 2, true) / 32768;
+      }
+
+      const audioBuffer = playbackCtx.createBuffer(1, sampleCount, OUTPUT_SAMPLE_RATE);
+      audioBuffer.copyToChannel(float32, 0);
+
+      const source = playbackCtx.createBufferSource();
+      source.buffer = audioBuffer;
+      source.connect(playbackCtx.destination);
+
+      const now = playbackCtx.currentTime;
+      if (nextPlayTime < now) {
+        nextPlayTime = now + 0.02;
+      }
+
+      source.start(nextPlayTime);
+      nextPlayTime += audioBuffer.duration;
+
+      activePlaybackSources.add(source);
+      setCallState('speaking', 'Concierge is speaking...');
+      source.onended = () => {
+        activePlaybackSources.delete(source);
+        if (activePlaybackSources.size === 0 && callActive && ws && ws.readyState === WebSocket.OPEN) {
+          setCallState('listening', 'Listening — Speak into your microphone');
+        }
+      };
+    }
+
+    async function setupMicrophoneCapture() {
+      mediaStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          channelCount: 1,
+          sampleRate: INPUT_SAMPLE_RATE,
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
+      });
+
+      captureCtx = new AudioContext({ sampleRate: INPUT_SAMPLE_RATE });
+      await captureCtx.resume();
+      sourceNode = captureCtx.createMediaStreamSource(mediaStream);
+
+      if (captureCtx.audioWorklet) {
+        const workletCode = `
+          class PcmCaptureProcessor extends AudioWorkletProcessor {
+            constructor() {
+              super();
+              this.buffer = [];
+              this.chunkSize = 1600;
+            }
+            process(inputs) {
+              const input = inputs[0]?.[0];
+              if (!input) return true;
+              for (let i = 0; i < input.length; i++) {
+                this.buffer.push(input[i]);
+              }
+              while (this.buffer.length >= this.chunkSize) {
+                const slice = new Float32Array(this.buffer.splice(0, this.chunkSize));
+                this.port.postMessage(slice, [slice.buffer]);
+              }
+              return true;
+            }
+          }
+          registerProcessor('pcm-capture-processor', PcmCaptureProcessor);
+        `;
+        workletBlobUrl = URL.createObjectURL(
+          new Blob([workletCode], { type: 'application/javascript' }),
+        );
+        await captureCtx.audioWorklet.addModule(workletBlobUrl);
+        workletNode = new AudioWorkletNode(captureCtx, 'pcm-capture-processor');
+        workletNode.port.onmessage = (event) => {
+          if (!isMuted && ws && ws.readyState === WebSocket.OPEN) {
+            const pcmBuffer = float32ToInt16Pcm(event.data, captureCtx.sampleRate);
+            ws.send(pcmBuffer);
+          }
+        };
+        sourceNode.connect(workletNode);
+      } else {
+        scriptProcessor = captureCtx.createScriptProcessor(2048, 1, 1);
+        scriptProcessor.onaudioprocess = (event) => {
+          if (!isMuted && ws && ws.readyState === WebSocket.OPEN) {
+            const inputData = event.inputBuffer.getChannelData(0);
+            const pcmBuffer = float32ToInt16Pcm(inputData, captureCtx.sampleRate);
+            ws.send(pcmBuffer);
+          }
+        };
+        sourceNode.connect(scriptProcessor);
+        scriptProcessor.connect(captureCtx.destination);
+      }
+    }
+
+    async function startCall() {
+      if (ws) return;
+      heroTalkBtn.disabled = true;
+      startBtn.disabled = true;
+      muteBtn.disabled = false;
+      endBtn.disabled = false;
+      isMuted = false;
+      callActive = true;
+      updateMuteUi();
+      setCallState('connecting', 'Connecting to AI concierge...');
+
+      try {
+        playbackCtx = new AudioContext({ sampleRate: OUTPUT_SAMPLE_RATE });
+        await playbackCtx.resume();
+        nextPlayTime = playbackCtx.currentTime;
+
+        const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const wsUrl = `${wsProtocol}//${location.host || 'localhost:3000'}`;
+        ws = new WebSocket(wsUrl);
+        ws.binaryType = 'arraybuffer';
+
+        ws.onopen = async () => {
+          try {
+            await setupMicrophoneCapture();
+          } catch (err) {
+            appendLog('system', `Microphone error: ${err.message}`);
+            setCallState('error', 'Microphone access denied or unavailable');
+            endCall();
+          }
+        };
+
+        ws.onmessage = (event) => {
+          if (event.data instanceof ArrayBuffer) {
+            playPcm24kAudio(event.data);
+            return;
+          }
+
+          try {
+            const msg = JSON.parse(event.data);
+            if (msg.type === 'ready') {
+              setCallState('listening', 'Listening — Speak into your microphone');
+              appendLog('system', `Connected to ${brand.name} AI concierge.`);
+            } else if (msg.type === 'interrupted') {
+              stopPlayback();
+            } else if (msg.type === 'transcript' && msg.text) {
+              appendLog(msg.speaker, msg.text);
+            } else if (msg.type === 'error') {
+              appendLog('system', `Error: ${msg.message}`);
+              setCallState('error', msg.message);
+            }
+          } catch {
+            // Ignore non-JSON text frames.
+          }
+        };
+
+        ws.onerror = () => {
+          setCallState('error', 'WebSocket connection error');
+        };
+
+        ws.onclose = () => {
+          ws = null;
+          callActive = false;
+          isMuted = false;
+          cleanupResources();
+          updateMuteUi();
+          setCallState('ended', 'Call ended — Click "Start Call" to reconnect');
+          heroTalkBtn.disabled = false;
+          startBtn.disabled = false;
+          muteBtn.disabled = true;
+          endBtn.disabled = true;
+        };
+      } catch (err) {
+        appendLog('system', `Failed to start call: ${err.message}`);
+        setCallState('error', 'Failed to start call');
+        ws = null;
+        callActive = false;
+        isMuted = false;
+        cleanupResources();
+        updateMuteUi();
+        heroTalkBtn.disabled = false;
+        startBtn.disabled = false;
+        muteBtn.disabled = true;
+        endBtn.disabled = true;
+      }
+    }
+
+    function cleanupResources() {
+      stopPlayback();
+
+      if (workletNode) {
+        workletNode.disconnect();
+        workletNode = null;
+      }
+      if (scriptProcessor) {
+        scriptProcessor.disconnect();
+        scriptProcessor = null;
+      }
+      if (sourceNode) {
+        sourceNode.disconnect();
+        sourceNode = null;
+      }
+      if (workletBlobUrl) {
+        URL.revokeObjectURL(workletBlobUrl);
+        workletBlobUrl = null;
+      }
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((track) => track.stop());
+        mediaStream = null;
+      }
+      if (captureCtx) {
+        captureCtx.close().catch(() => {});
+        captureCtx = null;
+      }
+      if (playbackCtx) {
+        playbackCtx.close().catch(() => {});
+        playbackCtx = null;
+      }
+    }
+
+    function endCall() {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'end_audio' }));
+        ws.close();
+      }
+      ws = null;
+      callActive = false;
+      isMuted = false;
+      cleanupResources();
+      updateMuteUi();
+      setCallState('ended', 'Call ended — Click "Start Call" to reconnect');
+      heroTalkBtn.disabled = false;
+      startBtn.disabled = false;
+      muteBtn.disabled = true;
+      endBtn.disabled = true;
+    }
+
+    heroTalkBtn.addEventListener('click', () => {
+      document.getElementById('concierge').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      void startCall();
+    });
+    startBtn.addEventListener('click', startCall);
+    muteBtn.addEventListener('click', () => {
+      if (!callActive) return;
+      isMuted = !isMuted;
+      updateMuteUi();
+    });
+    endBtn.addEventListener('click', endCall);
+
+    // Public Inventory Showcase (reads GET /api/vehicles)
+    const inventoryGrid = document.getElementById('inventoryGrid');
+    const inventorySearch = document.getElementById('inventorySearch');
+    const brandFilter = document.getElementById('brandFilter');
+    let allVehicles = [];
+
+    function escapeHtml(text) {
+      return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderVehicles() {
+      const query = inventorySearch.value.trim().toLowerCase();
+      const selectedBrand = brandFilter.value;
+
+      const filtered = allVehicles.filter((v) => {
+        if (selectedBrand !== 'ALL' && v.brand !== selectedBrand) return false;
+        if (!query) return true;
+        const haystack = `${v.brand} ${v.model} ${v.variant} ${v.fuelType}`.toLowerCase();
+        return haystack.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        inventoryGrid.innerHTML =
+          '<div class="state-box" style="grid-column: 1 / -1;">No vehicles match your current filter.</div>';
+        return;
+      }
+
+      inventoryGrid.innerHTML = filtered
+        .map(
+          (v) => `
+          <article class="vehicle-card">
+            <div class="vehicle-top">
+              <span class="vehicle-brand">${escapeHtml(v.brand)}</span>
+              <span class="badge ${v.available ? 'badge-available' : 'badge-unavailable'}">
+                ${v.available ? 'Available' : 'Out of Stock'}
+              </span>
+            </div>
+            <div>
+              <h3 class="vehicle-title">${escapeHtml(v.model)}</h3>
+              <p class="vehicle-meta">${escapeHtml(v.variant)} &middot; ${escapeHtml(v.fuelType)}</p>
+            </div>
+            <div class="vehicle-price">INR ${Number(v.price).toLocaleString('en-IN')}</div>
+          </article>
+        `,
+        )
+        .join('');
+    }
+
+    async function loadInventory() {
+      inventoryGrid.innerHTML =
+        '<div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>';
+      try {
+        const res = await fetch('/api/vehicles');
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        allVehicles = await res.json();
+
+        const brands = [...new Set(allVehicles.map((v) => v.brand).filter(Boolean))].sort();
+        brandFilter.innerHTML =
+          '<option value="ALL">All Brands</option>' +
+          brands.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+
+        renderVehicles();
+      } catch (err) {
+        inventoryGrid.innerHTML = `
+          <div class="state-box" style="grid-column: 1 / -1;">
+            <p style="margin:0 0 12px;">Unable to load inventory (${escapeHtml(err.message)}).</p>
+            <button id="retryInventoryBtn" class="btn-secondary" type="button">Retry</button>
+          </div>
+        `;
+        document.getElementById('retryInventoryBtn')?.addEventListener('click', loadInventory);
+      }
+    }
+
+    inventorySearch.addEventListener('input', renderVehicles);
+    brandFilter.addEventListener('change', renderVehicles);
+    void loadInventory();
+  </script>
+</body>
+</html>
